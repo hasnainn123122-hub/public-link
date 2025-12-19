@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Alert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  user-select:none;
+}
+
+body{
+  height:100vh;
+  background:black;
+  color:#00ff66;
+  font-family: monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+#screen{
+  text-align:center;
+  animation: shake 0.15s infinite;
+  max-width:90%;
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+#status{
+  font-size:15px;
+  margin-top:8px;
+}
+
+#timer{
+  font-size:42px;
+  margin-top:18px;
+  color:white;
+}
+
+#progress{
+  width:260px;
+  height:10px;
+  border:1px solid #555;
+  margin:15px auto;
+}
+
+#bar{
+  width:0%;
+  height:100%;
+  background:red;
+}
+
+#log{
+  font-size:13px;
+  opacity:0.9;
+  margin-top:10px;
+}
+
+.red{
+  color:#ff3b3b !important;
+}
+
+@keyframes shake{
+  0%{transform:translate(0)}
+  25%{transform:translate(2px,2px)}
+  50%{transform:translate(-2px,2px)}
+  75%{transform:translate(2px,-2px)}
+  100%{transform:translate(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+  <h1>⚠ SECURITY BREACH DETECTED</h1>
+  <div id="status">Initializing secure session…</div>
+  <div id="timer">60</div>
+
+  <div id="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div id="log">Loading modules…</div>
+</div>
+
+<script>
+let time = 60;
+let percent = 0;
+
+const timer = document.getElementById("timer");
+const statusText = document.getElementById("status");
+const bar = document.getElementById("bar");
+const log = document.getElementById("log");
+
+const logs = [
+  "Scanning device fingerprint…",
+  "Resolving IP address…",
+  "IP detected: 192.168.xx.xx",
+  "Accessing system cache…",
+  "Enumerating user files…",
+  "Reading background processes…",
+  "Uploading session data…",
+  "WARNING: Do NOT close this page",
+  "Syncing with remote node…"
+];
+
+// Disable right click
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// Back button illusion
+history.pushState(null, "", location.href);
+window.onpopstate = () => {
+  alert("Security process active. Do NOT press back.");
+  history.pushState(null, "", location.href);
+};
+
+let countdown = setInterval(() => {
+  time--;
+  timer.innerText = time;
+
+  statusText.innerText = "Security process running…";
+  log.innerText = logs[Math.floor(Math.random()*logs.length)];
+
+  percent = Math.min(100, percent + Math.floor(Math.random()*7));
+  bar.style.width = percent + "%";
+
+  if (time <= 40) document.body.classList.add("red");
+
+  if (navigator.vibrate) navigator.vibrate(40);
+
+  if(time <= 0){
+    clearInterval(countdown);
+    document.body.innerHTML = `
+      <div style="color:white;text-align:center;font-family:Arial">
+        <h1>😂 Relax!</h1>
+        <p>Ye sirf prank tha 😄</p>
+        <p>Koi hacking ya damage nahi hua</p>
+      </div>
+    `;
+  }
+},1000);
+</script>
+
+</body>
+</html>
+
